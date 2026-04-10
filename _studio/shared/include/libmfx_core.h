@@ -792,7 +792,8 @@ public:
         // Actual delete will happen after mutex unlock
         std::list<SurfaceHolder> surfaces_to_decommit;
 
-        std::unique_lock<std::mutex> lock(std::move(outer_lock));
+        std::unique_lock<std::mutex> lock;
+        lock.swap(outer_lock);
 
         auto should_remove_predicate =
             [](const SurfaceHolder& surface_holder)

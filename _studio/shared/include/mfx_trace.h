@@ -437,7 +437,7 @@ auto make_event_data(Tuple&& t, std::index_sequence<I...>)
 {
     return event_data<
         typename std::tuple_element<sizeof...(I) - I - 1, Tuple>::type...
-    >(std::get<sizeof...(I) - I - 1>(std::forward<Tuple>(t))...);
+    >(std::get<sizeof...(I) - I - 1>(t)...);
 }
 
 // Helper function for creating event_data<...>() object
