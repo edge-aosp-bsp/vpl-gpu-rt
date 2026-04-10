@@ -1100,7 +1100,8 @@ namespace Base
 
         typename DPB::value_type curr(new ElemType(obj), std::forward<Releaser>(releaser));
 
-        for (mfxU8 i = 0; i < dpb.size(); i++)
+        const mfxU8 lim = (mfxU8)((std::min)(dpb.size(), refreshRefFrames.size()));
+        for (mfxU8 i = 0; i < lim; i++)
         {
             if (refreshRefFrames[i])
                 dpb.at(i) = curr;
