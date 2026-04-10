@@ -474,16 +474,19 @@ void H265Slice::setRefPOCListSliceHeader()
 
     RefPicListModification &refPicListModification = m_SliceHeader.m_RefPicListModification;
 
-    for (rIdx = 0; rIdx <= m_SliceHeader.m_numRefIdx[0] - 1; rIdx++)
+    for (rIdx = 0; rIdx < m_SliceHeader.m_numRefIdx[0]; rIdx++)
     {
-        cIdx = refPicListModification.ref_pic_list_modification_flag_l0 ? refPicListModification.list_entry_l0[rIdx] : rIdx % numPicTotalCurr;
+        cIdx = refPicListModification.ref_pic_list_modification_flag_l0
+            ? refPicListModification.list_entry_l0[rIdx]
+            : (numPicTotalCurr ? (rIdx % numPicTotalCurr) : 0);
         m_SliceHeader.m_RefPOCList[0][rIdx] = m_SliceHeader.m_RpsPOCCurrList0[cIdx];
     }
 
     int32_t const numRpsCurrTempList0 = (std::max)(m_SliceHeader.m_numRefIdx[0], numPicTotalCurr);
     if (pps->pps_curr_pic_ref_enabled_flag &&
         !refPicListModification.ref_pic_list_modification_flag_l0 &&
-        numRpsCurrTempList0 > m_SliceHeader.m_numRefIdx[0])
+        numRpsCurrTempList0 > m_SliceHeader.m_numRefIdx[0] &&
+        m_SliceHeader.m_numRefIdx[0] > 0)
     {
         m_SliceHeader.m_RefPOCList[0][m_SliceHeader.m_numRefIdx[0] - 1] = m_SliceHeader.m_poc;
     }
@@ -494,9 +497,11 @@ void H265Slice::setRefPOCListSliceHeader()
     }
     else
     {
-        for (rIdx = 0; rIdx <= m_SliceHeader.m_numRefIdx[1] - 1; rIdx++)
+        for (rIdx = 0; rIdx < m_SliceHeader.m_numRefIdx[1]; rIdx++)
         {
-            cIdx = refPicListModification.ref_pic_list_modification_flag_l1 ? refPicListModification.list_entry_l1[rIdx] : rIdx % numPicTotalCurr;
+            cIdx = refPicListModification.ref_pic_list_modification_flag_l1
+                ? refPicListModification.list_entry_l1[rIdx]
+                : (numPicTotalCurr ? (rIdx % numPicTotalCurr) : 0);
             m_SliceHeader.m_RefPOCList[1][rIdx] = rpsPOCCurrList1[cIdx];
         }
     }
