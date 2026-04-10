@@ -3296,7 +3296,9 @@ void Legacy::SetSTRPS(
         // count frames that use SPS RPS
         auto AccFrWithRPS = [](mfxU32 x, const STRPS& r)
         {
-            return std::move(x) + r.inter_ref_pic_set_prediction_flag * r.WeightInGop;
+            const mfxU64 add = mfxU64(r.inter_ref_pic_set_prediction_flag) * mfxU64(r.WeightInGop);
+            const mfxU64 sum = mfxU64(x) + add;
+            return mfxU32((std::min)(sum, mfxU64(std::numeric_limits<mfxU32>::max())));
         };
         if (mfx::CeilLog2(nSet) - mfx::CeilLog2(nSet - 1)) //diff RPS idx bits with bigger RPS for ALL frames
             bits0 = par.mfx.NumSlice * std::accumulate(pSetsBegin, pSetsBegin + nSet - 1, bits0, AccFrWithRPS);
