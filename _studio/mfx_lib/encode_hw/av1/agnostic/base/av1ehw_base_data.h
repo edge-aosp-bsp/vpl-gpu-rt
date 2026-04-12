@@ -1104,7 +1104,7 @@ namespace Base
         for (mfxU8 i = 0; i < lim; i++)
         {
             if (refreshRefFrames[i])
-                dpb.at(i) = curr;
+                dpb[i] = curr;
         }
         return;
     }
