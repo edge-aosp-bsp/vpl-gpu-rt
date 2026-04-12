@@ -479,6 +479,8 @@ void H265Slice::setRefPOCListSliceHeader()
         cIdx = refPicListModification.ref_pic_list_modification_flag_l0
             ? refPicListModification.list_entry_l0[rIdx]
             : (numPicTotalCurr ? (rIdx % numPicTotalCurr) : 0);
+        if (cIdx >= numPicTotalCurr)
+            cIdx = 0;
         m_SliceHeader.m_RefPOCList[0][rIdx] = m_SliceHeader.m_RpsPOCCurrList0[cIdx];
     }
 
@@ -502,6 +504,8 @@ void H265Slice::setRefPOCListSliceHeader()
             cIdx = refPicListModification.ref_pic_list_modification_flag_l1
                 ? refPicListModification.list_entry_l1[rIdx]
                 : (numPicTotalCurr ? (rIdx % numPicTotalCurr) : 0);
+            if (cIdx >= numPicTotalCurr)
+                cIdx = 0;
             m_SliceHeader.m_RefPOCList[1][rIdx] = rpsPOCCurrList1[cIdx];
         }
     }
