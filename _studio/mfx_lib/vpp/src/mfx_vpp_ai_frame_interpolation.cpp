@@ -612,7 +612,7 @@ mfxStatus MFXVideoFrameInterpolation::DoInterpolation(mfxU16 leftIdx, mfxU16 rig
         return MFX_ERR_NONE;
     }
 
-    mfxU16 mid = (leftIdx + rightIdx) / 2;
+    mfxU16 mid = (mfxU16)(mfxU32(leftIdx) + (mfxU32(rightIdx) - mfxU32(leftIdx)) / 2);
 
     MFX_CHECK_STS(InterpolateAi(m_rgbSurfArray[leftIdx], m_rgbSurfArray[rightIdx], m_rgbSurfArray[mid]));
 

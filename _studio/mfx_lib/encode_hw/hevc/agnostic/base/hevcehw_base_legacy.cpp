@@ -3285,6 +3285,9 @@ void Legacy::SetSTRPS(
     mfxU8 nSet         = mfxU8(std::distance(pSetsBegin, pSetsEnd));
     auto  IsRpsOptimal = [&nSet, &par, pSetsBegin](const STRPS& curRps)
     {
+        if (nSet < 2)
+            return true;
+
         STRPS  rps   = curRps;
         mfxU32 n     = curRps.WeightInGop; //current RPS used for N frames
         //bits for RPS in SPS and SSHs
@@ -3300,7 +3303,7 @@ void Legacy::SetSTRPS(
             const mfxU64 sum = mfxU64(x) + add;
             return mfxU32((std::min)(sum, mfxU64(std::numeric_limits<mfxU32>::max())));
         };
-        if (mfx::CeilLog2(nSet) - mfx::CeilLog2(nSet - 1)) //diff RPS idx bits with bigger RPS for ALL frames
+        if (nSet > 1 && (mfx::CeilLog2(nSet) - mfx::CeilLog2(nSet - 1))) //diff RPS idx bits with bigger RPS for ALL frames
             bits0 = par.mfx.NumSlice * std::accumulate(pSetsBegin, pSetsBegin + nSet - 1, bits0, AccFrWithRPS);
 
         //emulate removal of current RPS from SPS
